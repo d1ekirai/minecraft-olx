@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft OLX - Ринок сервера</title>
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0b0a1f;
+            --bg-light: #1a1640;
+            --primary: #2c2668;
+            --accent: #C8ACD6;
+            --text-main: #E0E0E0;
+            --text-secondary: #9ca3af;
+
+            /* Semantic Variables */
+            --bg-gradient-start: var(--bg-dark);
+            --bg-gradient-end: var(--bg-light);
+            --header-bg: rgba(23, 21, 59, 0.85);
+            --card-bg: rgba(67, 61, 139, 0.25);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(46, 35, 108, 0.4);
+            --input-border: rgba(200, 172, 214, 0.3);
+            --button-bg: rgba(46, 35, 108, 0.4);
+            --button-text: var(--text-secondary);
+            --item-text: #FFFFFF;
+            --price-buy-bg: linear-gradient(135deg, rgba(200, 172, 214, 0.1) 0%, rgba(200, 172, 214, 0.2) 100%);
+            --price-sell-bg: linear-gradient(135deg, rgba(67, 61, 139, 0.3) 0%, rgba(67, 61, 139, 0.5) 100%);
+            --modal-bg: #1a1640;
+            --dropdown-bg: #1a1640;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-rgb: 200, 172, 214;
+            --logo-gradient: linear-gradient(90deg, #FFFFFF, #C8ACD6);
+            --owner-bg: linear-gradient(90deg, #433D8B, #2E236C);
+            --owner-text: white;
+            --coords-bg: rgba(0, 0, 0, 0.2);
+            --coords-border: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="light"] {
+            --bg-gradient-start: #f3f4f6;
+            --bg-gradient-end: #ffffff;
+            --text-main: #1f2937;
+            --text-secondary: #4b5563;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.65);
+            --card-border: rgba(0, 0, 0, 0.05);
+            --input-bg: rgba(255, 255, 255, 0.8);
+            --input-border: rgba(0, 0, 0, 0.1);
+            --button-bg: rgba(255, 255, 255, 0.8);
+            --button-text: #4b5563;
+            --item-text: #111827;
+            --accent: #7c3aed;
+            --bg-dark: #e5e7eb;
+            /* Used for active button text color */
+            --price-buy-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0.2) 100%);
+            --price-sell-bg: linear-gradient(135deg, rgba(75, 85, 99, 0.1) 0%, rgba(75, 85, 99, 0.2) 100%);
+            --modal-bg: #ffffff;
+            --dropdown-bg: #ffffff;
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --primary: #ddd6fe;
+            --accent-rgb: 124, 58, 237;
+            --logo-gradient: linear-gradient(90deg, #4b5563, #7c3aed);
+            --owner-bg: linear-gradient(90deg, #a78bfa, #7c3aed);
+            --owner-text: white;
+            --coords-bg: rgba(0, 0, 0, 0.05);
+            --coords-border: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            padding: 20px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(200, 172, 214, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin: 0 0 5px 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--logo-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.2em;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 20px;
+        }
+
+        .search-input {
+            padding: 18px 30px;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 50px;
+            border: 2px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text-main);
+            backdrop-filter: blur(5px);
+            font-size: 18px;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: rgba(200, 172, 214, 0.5);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            background: rgba(46, 35, 108, 0.7);
+            box-shadow: 0 0 25px rgba(200, 172, 214, 0.4);
+            transform: scale(1.02);
+        }
+
+        .category-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .category-btn {
+            background: var(--button-bg);
+            border: 1px solid var(--input-border);
+            color: var(--button-text);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .category-btn:hover {
+            background: rgba(200, 172, 214, 0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background: var(--accent);
+            color: var(--bg-dark);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(200, 172, 214, 0.4);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 80px 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            align-items: center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            /* Width of the gradient border */
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(200, 172, 214, 0.2);
+            /* Border color transparent so gradient shows through cleanly if we wanted, 
+               but here we are overlaying the gradient border via mask */
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .item-icon-wrapper {
+            width: 110px;
+            height: 110px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+            z-index: 2;
+            /* Keep above border if needed */
+        }
+
+        .card:hover .item-icon-wrapper {
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+            transform: scale(1.1);
+        }
+
+        .item-icon-img {
+            width: 72px;
+            height: 72px;
+            display: block;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.3));
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .item-icon-img {
+            transform: scale(1.25) rotate(10deg);
+            filter: drop-shadow(0 0 20px rgba(var(--accent-rgb), 0.6));
+        }
+
+        .fallback-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .item-name {
+            font-size: 1.4em;
+            font-weight: 800;
+            text-align: center;
+            color: var(--item-text);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            min-height: 1.2em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-box {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            flex: 1;
+            padding: 10px 5px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s;
+        }
+
+        .price-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .price-tag.buy {
+            background: var(--price-buy-bg);
+            border: 1px solid var(--input-border);
+            box-shadow: 0 4px 15px rgba(200, 172, 214, 0.1);
+        }
+
+        .price-tag.sell {
+            background: var(--price-sell-bg);
+            border: 1px solid rgba(67, 61, 139, 0.5);
+        }
+
+        .price-value {
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--text-main);
+        }
+
+        .price-label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .price-stack {
+            font-size: 0.75em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .coords {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            background: var(--coords-bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-family: 'Consolas', monospace;
+            display: inline-block;
+            border: 1px solid var(--coords-border);
+        }
+
+        .owner-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            background: var(--owner-bg);
+            border-radius: 30px;
+            color: var(--owner-text);
+            font-size: 0.9em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+
+        .owner-info:hover {
+            box-shadow: 0 0 15px var(--primary);
+            transform: scale(1.05);
+        }
+
+        .owner-link {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .owner-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .owner-name {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .enchant-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 15px;
+            max-width: 100%;
+        }
+
+        .enchant-badge {
+            background: rgba(172, 214, 255, 0.15);
+            border: 1px solid rgba(172, 214, 255, 0.3);
+            color: #b0d0ff;
+            font-size: 0.75em;
+            padding: 3px 10px;
+            border-radius: 12px;
+            text-shadow: 0 0 5px rgba(172, 214, 255, 0.3);
+            box-shadow: 0 0 5px rgba(172, 214, 255, 0.1);
+        }
+
+        /* === NOTIFY BUTTON === */
+        .notify-btn {
+            display: none;
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7c6aef, #ab47bc);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .notify-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(124, 106, 239, 0.5);
+        }
+
+        .notify-btn.show {
+            display: block;
+        }
+
+        .notify-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .price-tag.buy {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .price-tag.buy:hover {
+            transform: scale(1.05);
+        }
+
+        /* === NOTIFICATION BELL === */
+        .notif-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 22px;
+            padding: 5px 10px;
+            background: var(--button-bg);
+            border-radius: 20px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ff4757;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .notif-panel {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 320px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: var(--dropdown-bg);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            z-index: 300;
+            padding: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .notif-panel.show {
+            display: block;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 0.85em;
+        }
+
+        .notif-item:last-child {
+            border-bottom: none;
+        }
+
+        .notif-item.unread {
+            background: rgba(124, 106, 239, 0.15);
+            border-radius: 8px;
+        }
+
+        .notif-item .notif-buyer {
+            color: #C8ACD6;
+            font-weight: 700;
+        }
+
+        .notif-item .notif-time {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.75em;
+            margin-top: 4px;
+        }
+
+        /* === PARALLAX === */
+        .parallax-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .parallax-particle {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform;
+        }
+
+        .parallax-particle.diamond {
+            border-radius: 4px;
+            transform: rotate(45deg);
+        }
+
+        .parallax-particle.glow {
+            box-shadow: 0 0 25px currentColor, 0 0 50px currentColor;
+        }
+
+        .parallax-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.06;
+            will-change: transform;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(15px, -10px);
+            }
+
+            50% {
+                transform: translate(-10px, 15px);
+            }
+
+            75% {
+                transform: translate(-15px, -5px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: var(--min-opacity, 0.08);
+            }
+
+            50% {
+                opacity: var(--max-opacity, 0.25);
+            }
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 22px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+            color: #f59e0b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Parallax Background -->
+    <div class="parallax-container" id="parallaxContainer"></div>
+
+    <div class="header" style="position: relative;">
+        <h1><a href="/" style="text-decoration: none; color: inherit;">🛍️ Nuxland Shop</a></h1>
+        <p>Купуй легко!</p>
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 10px;">
+            <!-- Theme Toggle -->
+            <div class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">
+                <span id="themeIcon">☀️</span>
+            </div>
+
+            <!-- Notification Bell -->
+            <div id="notifBellWrap" style="display: none; position: relative;">
+                <div class="notif-bell" onclick="toggleNotifPanel()">
+                    🔔 <span id="notifBadge" class="notif-badge">0</span>
+                </div>
+                <div id="notifPanel" class="notif-panel">
+                    <div
+                        style="padding: 8px; font-weight: 700; color: var(--accent); border-bottom: 1px solid var(--glass-border); margin-bottom: 5px;">
+                        📬 Сповіщення</div>
+                    <div id="notifList">
+                        <div class="notif-item" style="color: var(--text-secondary);">Немає сповіщень</div>
+                    </div>
+                </div>
+            </div>
+            <button id="authBtn" class="category-btn" onclick="openAuthModal()">🔑 Вхід</button>
+            <div id="userProfileDisplay"
+                style="display: none; align-items: center; gap: 10px; background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 30px; cursor: pointer;"
+                onclick="toggleProfileMenu()">
+                <img id="currentUserSkin" src="" style="width: 32px; height: 32px; border-radius: 5px;">
+                <span id="currentUserName" style="font-weight: bold; color: white;">Player</span>
+            </div>
+            <div id="profileMenu"
+                style="display: none; position: absolute; top: 50px; right: 0; background: var(--dropdown-bg); border: 1px solid var(--accent); border-radius: 10px; padding: 10px; width: 150px; z-index: 200; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                <div onclick="showMyShops()"
+                    style="padding: 8px; cursor: pointer; color: var(--text-main); border-bottom: 1px solid var(--glass-border);">
+                    📦 Мої товари</div>
+                <div onclick="logout()" style="padding: 8px; cursor: pointer; color: #ff6b6b;">🚪 Вихід</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div
+            style="background: var(--modal-bg); padding: 40px; border-radius: 20px; width: 300px; border: 1px solid var(--accent); text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <span onclick="closeAuthModal()"
+                style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: var(--text-main);">&times;</span>
+            <h2 id="authTitle" style="color: var(--text-main); margin-bottom: 20px;">Вхід</h2>
+
+            <input type="text" id="authName" placeholder="Нікнейм" class="search-input"
+                style="margin-bottom: 15px; font-size: 16px; padding: 12px;">
+            <input type="password" id="authPass" placeholder="Пароль" class="search-input"
+                style="margin-bottom: 20px; font-size: 16px; padding: 12px;">
+
+            <button onclick="submitAuth()" class="category-btn active"
+                style="width: 100%; margin-bottom: 15px;">Продовжити</button>
+
+            <p id="toggleAuthMode" onclick="toggleAuth()" style="color: #9ca3af; cursor: pointer; font-size: 0.9em;">
+                Немає акаунту? <span style="color: #C8ACD6; text-decoration: underline;">Реєстрація</span>
+            </p>
+            <p id="authError" style="color: #ff6b6b; font-size: 0.9em; min-height: 1.2em;"></p>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input"
+            placeholder="🔍 Введіть назву предмета (напр. Діамант)...">
+    </div>
+
+    <div class="category-container">
+        <button class="category-btn active" data-category="all">Всі</button>
+        <button class="category-btn" data-category="blocks">🧱 Блоки</button>
+        <button class="category-btn" data-category="weapons">⚔️ Зброя</button>
+        <button class="category-btn" data-category="tools">🛠️ Інструмент</button>
+        <button class="category-btn" data-category="food">🍎 Їжа</button>
+        <button class="category-btn" data-category="redstone">🔴 Редстоун</button>
+        <button class="category-btn" data-category="misc">💎 Інше</button>
+    </div>
+
+    <div class="grid" id="shops-container">
+        <h2 style="text-align: center; grid-column: 1 / -1; color: #6b7280;">Завантаження товарів...</h2>
+    </div>
+
+    <script>
+        let allShops = [];
+        let translationMap = {};
+
+        async function loadTranslations() {
+            try {
+                const response = await fetch('https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/lang/uk_ua.json');
+                if (response.ok) {
+                    translationMap = await response.json();
+                    console.log('Translations loaded');
+                }
+            } catch (e) {
+                console.error('Failed to load translations', e);
+            }
+        }
+
+        // --- THEME SWITCHER ---
+        const themeIcon = document.getElementById('themeIcon');
+        const themeToggle = document.querySelector('.theme-toggle');
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+
+            if (currentTheme === 'light') {
+                html.removeAttribute('data-theme');
+                themeIcon.innerText = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.innerText = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Init Theme
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.getElementById('themeIcon').innerText = '🌙';
+            }
+        })();
+
+        const nameCache = {};
+
+        async function getPlayerName(uuid, elementId) {
+            const cleanUuid = uuid.replace(/-/g, '');
+            const nameElement = document.getElementById(elementId);
+
+            if (nameCache[cleanUuid]) {
+                nameElement.innerText = nameCache[cleanUuid];
+                return;
+            }
+
+            try {
+                const response = await fetch('https://api.ashcon.app/mojang/v2/user/' + cleanUuid);
+                if (response.ok) {
+                    const data = await response.json();
+                    nameCache[cleanUuid] = data.username;
+                    nameElement.innerText = data.username;
+                } else {
+                    nameElement.innerText = "Невідомий Гравець";
+                }
+            } catch (error) {
+                nameElement.innerText = "Невідомий Гравець";
+            }
+        }
+
+        function renderShops(shopsToRender) {
+            const container = document.getElementById('shops-container');
+            container.innerHTML = '';
+
+            if (shopsToRender.length === 0) {
+                container.innerHTML = '<h2 style="text-align: center; grid-column: 1 / -1; color: #6b7280;">Нічого не знайдено 😔</h2>';
+                return;
+            }
+
+            shopsToRender.forEach((shop, index) => {
+                const itemNameLower = shop.item_name.toLowerCase();
+                const cleanName = shop.item_name.replace(/_/g, ' ');
+
+                // Translation Logic
+                const blockKey = 'block.minecraft.' + itemNameLower;
+                const itemKey = 'item.minecraft.' + itemNameLower;
+                const entityKey = 'entity.minecraft.' + itemNameLower;
+
+                let displayName = translationMap[blockKey] || translationMap[itemKey] || translationMap[entityKey];
+
+                if (!displayName) {
+                    displayName = cleanName;
+                }
+
+                const textureOverrides = {
+                    'grass_block': 'grass_block_side',
+                    'dirt_path': 'dirt_path_top',
+                    'mycelium': 'mycelium_side',
+                    'podzol': 'podzol_side',
+                    'snow': 'snow',
+                    'snow_block': 'snow',
+                    'oak_log': 'oak_log',
+                    'spruce_log': 'spruce_log',
+                    'birch_log': 'birch_log',
+                    'jungle_log': 'jungle_log',
+                    'acacia_log': 'acacia_log',
+                    'dark_oak_log': 'dark_oak_log',
+                    'mangrove_log': 'mangrove_log',
+                    'cherry_log': 'cherry_log',
+                    'crimson_stem': 'crimson_stem',
+                    'warped_stem': 'warped_stem',
+                    'stripped_oak_log': 'stripped_oak_log',
+                    'stripped_spruce_log': 'stripped_spruce_log',
+                    'stripped_birch_log': 'stripped_birch_log',
+                    'stripped_jungle_log': 'stripped_jungle_log',
+                    'stripped_acacia_log': 'stripped_acacia_log',
+                    'stripped_dark_oak_log': 'stripped_dark_oak_log',
+                    'stripped_mangrove_log': 'stripped_mangrove_log',
+                    'stripped_cherry_log': 'stripped_cherry_log',
+                    'stripped_crimson_stem': 'stripped_crimson_stem',
+                    'stripped_warped_stem': 'stripped_warped_stem',
+                    'furnace': 'furnace_front',
+                    'blast_furnace': 'blast_furnace_front',
+                    'smoker': 'smoker_front',
+                    'dispenser': 'dispenser_front',
+                    'dropper': 'dropper_front',
+                    'observer': 'observer_front',
+                    'loom': 'loom_front',
+                    'barrel': 'barrel_side',
+                    'crafting_table': 'crafting_table_front',
+                    'smithing_table': 'smithing_table_front',
+                    'cartography_table': 'cartography_table_side3',
+                    'fletching_table': 'fletching_table_front',
+                    'grindstone': 'grindstone_side',
+                    'lectern': 'lectern_top',
+                    'stonecutter': 'stonecutter_side',
+                    'sculk_sensor': 'sculk_sensor_top',
+                    'calibrated_sculk_sensor': 'calibrated_sculk_sensor_top',
+                    'sculk_shrieker': 'sculk_shrieker_top',
+                    'sculk_catalyst': 'sculk_catalyst_top',
+                    'daylight_detector': 'daylight_detector_top',
+                    'comparator': 'comparator_on',
+                    'repeater': 'repeater_on',
+                    'redstone_lamp': 'redstone_lamp_on',
+                    'target': 'target_top',
+                    'melon': 'melon_side',
+                    'pumpkin': 'pumpkin_side',
+                    'carved_pumpkin': 'carved_pumpkin',
+                    'jack_o_lantern': 'jack_o_lantern',
+                    'hay_block': 'hay_block_side',
+                    'bee_nest': 'bee_nest_front',
+                    'beehive': 'beehive_front',
+                    'dried_kelp_block': 'dried_kelp_side',
+                    'cactus': 'cactus_side',
+                    'sugar_cane': 'sugar_cane',
+                    'cake': 'cake_top',
+                    'tnt': 'tnt_side',
+                    'bookshelf': 'bookshelf',
+                    'chiseled_bookshelf': 'chiseled_bookshelf_empty',
+                    'note_block': 'note_block',
+                    'jukebox': 'jukebox_top',
+                    'enchanting_table': 'enchanting_table_top',
+                    'end_portal_frame': 'end_portal_frame_top',
+                    'respawn_anchor': 'respawn_anchor_top',
+                    'lodestone': 'lodestone_top'
+                };
+
+                const textureName = textureOverrides[itemNameLower] || itemNameLower;
+
+                const itemUrl = 'https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/textures/item/' + textureName + '.png';
+                const blockUrl = 'https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/textures/block/' + textureName + '.png';
+
+                const avatarUrl = 'https://mc-heads.net/avatar/' + shop.owner_uuid + '/24';
+                const ownerNameId = 'owner-name-' + index;
+
+                let priceHtml = '';
+
+                if (parseFloat(shop.buy_price) > 0) {
+                    const buyStack = (parseFloat(shop.buy_price) * 64).toFixed(2).replace(/\.00$/, '');
+                    priceHtml += '<div class="price-tag buy" onclick="onBuyClick(' + index + ')">' +
+                        '<span class="price-label">Купити</span>' +
+                        '<span class="price-value">' + shop.buy_price + '$</span>' +
+                        '<span class="price-stack">стак: ' + buyStack + '$</span>' +
+                        '</div>';
+                }
+
+                if (parseFloat(shop.sell_price) > 0) {
+                    const sellStack = (parseFloat(shop.sell_price) * 64).toFixed(2).replace(/\.00$/, '');
+                    priceHtml += '<div class="price-tag sell">' +
+                        '<span class="price-label">Продати</span>' +
+                        '<span class="price-value">' + shop.sell_price + '$</span>' +
+                        '<span class="price-stack">стак: ' + sellStack + '$</span>' +
+                        '</div>';
+                }
+
+                // Render Enchants
+                let enchantsHtml = '';
+                if (shop.enchants && shop.enchants.length > 0) {
+                    const enchantsMap = {
+                        'Efficiency': 'Ефективність', 'Unbreaking': 'Міцність', 'Sharpness': 'Гострота',
+                        'Bane of Arthropods': 'Згуба членистоногих', 'Smite': 'Небесна кара',
+                        'Knockback': 'Відкидання', 'Fire Aspect': 'Вогонь', 'Looting': 'Здобич',
+                        'Silk Touch': 'Шовковий дотик', 'Fortune': 'Удача', 'Power': 'Сила',
+                        'Punch': 'Удар', 'Flame': 'Полум\'я', 'Infinity': 'Нескінченність',
+                        'Luck of the Sea': 'Удача моря', 'Lure': 'Приманка', 'Protection': 'Захист',
+                        'Blast Protection': 'Вибухостійкість', 'Feather Falling': 'Невагомість',
+                        'Fire Protection': 'Вогнестійкість', 'Projectile Protection': 'Захист від снарядів',
+                        'Respiration': 'Дихання', 'Aqua Affinity': 'Підводник', 'Thorns': 'Шипи',
+                        'Depth Strider': 'Глибинна хода', 'Frost Walker': 'Льодохід',
+                        'Curse of Binding': 'Прокляття прив\'язки', 'Mending': 'Лагодження',
+                        'Curse of Vanishing': 'Прокляття зникнення', 'Sweeping Edge': 'Розмашисте лезо',
+                        'Loyalty': 'Вірність', 'Impaling': 'Пронизування', 'Riptide': 'Тягун',
+                        'Channeling': 'Провідник', 'Multishot': 'Потрійний постріл',
+                        'Quick Charge': 'Швидка перезарядка', 'Piercing': 'Пробивання',
+                        'Soul Speed': 'Швидкість душ', 'Swift Sneak': 'Швидке підкрадання'
+                    };
+
+                    // Roman Numeral Helper
+                    function toRoman(num) {
+                        const roman = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+                        let str = '';
+                        for (var i of Object.keys(roman)) {
+                            var q = Math.floor(num / roman[i]);
+                            num -= q * roman[i];
+                            str += i.repeat(q);
+                        }
+                        return str;
+                    }
+
+                    enchantsHtml += '<div class="enchant-list">';
+                    shop.enchants.forEach(ench => {
+                        // ench is now object {name: "Efficiency", level: 1}
+                        const ukrName = enchantsMap[ench.name] || ench.name;
+                        const levelRoman = toRoman(ench.level);
+                        enchantsHtml += '<span class="enchant-badge">' + ukrName + ' ' + levelRoman + '</span>';
+                    });
+                    enchantsHtml += '</div>';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '<div class="item-icon-wrapper">' +
+                    '<img src="' + itemUrl + '" alt="' + cleanName + '" class="item-icon-img" onerror="if(this.getAttribute(\'data-tried\') !== \'true\') { this.setAttribute(\'data-tried\', \'true\'); this.src=\'' + blockUrl + '\'; } else { this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\'; }">' +
+                    '<div class="fallback-icon">📦</div>' +
+                    '</div>' +
+                    '<div class="item-name">' + displayName + '</div>' +
+                    enchantsHtml +
+                    '<div class="price-box">' + priceHtml + '</div>' +
+                    '<button class="notify-btn" id="notify-btn-' + index + '" onclick="notifySeller(event, \'' + shop.owner_uuid + '\', \'' + cleanName.replace(/'/g, '') + '\', \'' + displayName.replace(/'/g, '') + '\', ' + index + ')">📨 Сповістити продавця</button>' +
+                    '<div class="coords">X:' + shop.location.x + ' Y:' + shop.location.y + ' Z:' + shop.location.z + '</div>' +
+                    '<a href="/profile?uuid=' + shop.owner_uuid + '&player=' + encodeURIComponent(shop.owner_name || '') + '" class="owner-link" id="owner-link-' + index + '">' +
+                    '<div class="owner-info">' +
+                    '<img src="' + avatarUrl + '" class="owner-avatar" alt="?">' +
+                    '<span class="owner-name" id="' + ownerNameId + '">...</span>' +
+                    '</div></a>';
+                container.appendChild(card);
+
+                if (shop.owner_name) {
+                    document.getElementById(ownerNameId).innerText = shop.owner_name;
+                } else {
+                    // Fetch name, then also update the link and shop data for search
+                    getPlayerName(shop.owner_uuid, ownerNameId).then(() => {
+                        const resolvedName = document.getElementById(ownerNameId).innerText;
+                        if (resolvedName && resolvedName !== '...') {
+                            // Зберігаємо ім'я назад у дані для пошуку
+                            shop.owner_name = resolvedName;
+                            const link = document.getElementById('owner-link-' + index);
+                            if (link) {
+                                link.href = '/profile?uuid=' + shop.owner_uuid + '&player=' + encodeURIComponent(resolvedName);
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        async function loadShops() {
+            try {
+                const response = await fetch('/api/shops');
+                const data = await response.json();
+
+                allShops = data.shops;
+                renderShops(allShops);
+            } catch (error) {
+                document.getElementById('shops-container').innerHTML = '<h2 style="color: red; text-align: center; grid-column: 1 / -1;">Помилка завантаження даних!</h2>';
+            }
+        }
+
+        // --- CATEGORY LOGIC START ---
+        let currentCategory = 'all';
+
+        function getCategory(itemName) {
+            const name = itemName.toUpperCase();
+
+            // Інструменти ПЕРШИМИ — щоб PICKAXE не зловив 'AXE' з категорії зброї
+            if (name.includes('PICKAXE') || name.includes('SHOVEL') || name.includes('HOE') || name.includes('FISHING_ROD') || name.includes('SHEARS') || (name.includes('AXE') && !name.includes('PICKAXE'))) {
+                return 'tools';
+            }
+            if (name.includes('SWORD') || name.includes('BOW') || name.includes('CROSSBOW') || name.includes('HELMET') || name.includes('CHESTPLATE') || name.includes('LEGGINGS') || name.includes('BOOTS') || name.includes('SHIELD') || name.includes('TRIDENT')) {
+                return 'weapons';
+            }
+            if (name.includes('APPLE') || name.includes('BEEF') || name.includes('PORK') || name.includes('BREAD') || name.includes('CAKE') || name.includes('POTION') || name.includes('STEW') || name.includes('COOKED') || name.includes('CARROT') || name.includes('POTATO')) {
+                return 'food';
+            }
+            if (name.includes('REDSTONE') || name.includes('PISTON') || name.includes('OBSERVER') || name.includes('HOPPER') || name.includes('REPEATER') || name.includes('COMPARATOR') || name.includes('LAMP') || name.includes('NOTE_BLOCK') || name.includes('SCULK')) {
+                return 'redstone';
+            }
+            if (name.includes('LOG') || name.includes('PLANKS') || name.includes('STONE') || name.includes('DIRT') || name.includes('SAND') || name.includes('GLASS') || name.includes('WOOL') || name.includes('CONCRETE') || name.includes('TERRACOTTA') || name.includes('BRICK') || name.includes('ORE') || name.includes('GRASS') || name.includes('GRAVEL') || name.includes('CLAY') || name.includes('LEAVES') || name.includes('ICE') || name.includes('SNOW')) {
+                return 'blocks';
+            }
+            return 'misc';
+        }
+
+        function filterAndRender() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filteredShops = allShops.filter(function (shop) {
+                // Пошук по англійському імені
+                const engName = shop.item_name.toLowerCase().replace(/_/g, ' ');
+
+                // Пошук по українському імені (переклад)
+                const itemNameLower = shop.item_name.toLowerCase();
+                const blockKey = 'block.minecraft.' + itemNameLower;
+                const itemKey = 'item.minecraft.' + itemNameLower;
+                const entityKey = 'entity.minecraft.' + itemNameLower;
+                const ukrName = (translationMap[blockKey] || translationMap[itemKey] || translationMap[entityKey] || '').toLowerCase();
+
+                // Пошук по імені продавця
+                const ownerName = (shop.owner_name || '').toLowerCase();
+
+                const matchesSearch = !searchTerm ||
+                    engName.includes(searchTerm) ||
+                    ukrName.includes(searchTerm) ||
+                    ownerName.includes(searchTerm);
+
+                const itemCat = getCategory(shop.item_name);
+                const matchesCategory = currentCategory === 'all' || itemCat === currentCategory;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            renderShops(filteredShops);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            filterAndRender();
+        });
+
+        // Category Buttons Logic
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add to clicked
+                btn.classList.add('active');
+
+                // Update state
+                currentCategory = btn.getAttribute('data-category');
+                filterAndRender();
+            });
+        });
+        // --- CATEGORY LOGIC END ---
+
+        // --- CATEGORY LOGIC END ---
+
+        // --- AUTH LOGIC START ---
+        let isLoginMode = true;
+        const authModal = document.getElementById('authModal');
+        const authTitle = document.getElementById('authTitle');
+        const toggleText = document.getElementById('toggleAuthMode');
+
+        function openAuthModal() {
+            authModal.style.display = 'flex';
+        }
+
+        function closeAuthModal() {
+            authModal.style.display = 'none';
+            document.getElementById('authError').innerText = '';
+        }
+
+        function toggleAuth() {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                authTitle.innerText = "Вхід";
+                toggleText.innerHTML = 'Немає акаунту? <span style="color: #C8ACD6; text-decoration: underline;">Реєстрація</span>';
+            } else {
+                authTitle.innerText = "Реєстрація";
+                toggleText.innerHTML = 'Вже є акаунт? <span style="color: #C8ACD6; text-decoration: underline;">Вхід</span>';
+            }
+        }
+
+        async function submitAuth() {
+            const username = document.getElementById('authName').value;
+            const password = document.getElementById('authPass').value;
+            const errorBox = document.getElementById('authError');
+
+            if (!username || !password) {
+                errorBox.innerText = "Заповніть всі поля!";
+                return;
+            }
+
+            const endpoint = isLoginMode ? '/api/login' : '/api/register';
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    if (isLoginMode) {
+                        localStorage.setItem('shopToken', data.token);
+                        localStorage.setItem('shopUser', data.username);
+                        checkLoginState();
+                        closeAuthModal();
+                    } else {
+                        // Auto switch to login after register
+                        toggleAuth();
+                        errorBox.innerText = "Акаунт створено! Увійдіть.";
+                        errorBox.style.color = '#4ade80';
+                    }
+                } else {
+                    errorBox.innerText = data.message;
+                    errorBox.style.color = '#ff6b6b';
+                }
+            } catch (e) {
+                errorBox.innerText = "Помилка з'єднання";
+            }
+        }
+
+        function checkLoginState() {
+            const token = localStorage.getItem('shopToken');
+            const user = localStorage.getItem('shopUser');
+
+            const authBtn = document.getElementById('authBtn');
+            const profileDisplay = document.getElementById('userProfileDisplay');
+
+            if (token && user) {
+                authBtn.style.display = 'none';
+                profileDisplay.style.display = 'flex';
+                document.getElementById('currentUserName').innerText = user;
+                document.getElementById('currentUserSkin').src = `https://mc-heads.net/avatar/${user}/32`;
+                // Show notification bell
+                document.getElementById('notifBellWrap').style.display = 'block';
+                loadNotifications();
+                // Poll for new notifications every 30s
+                setInterval(loadNotifications, 30000);
+            } else {
+                authBtn.style.display = 'block';
+                profileDisplay.style.display = 'none';
+                document.getElementById('notifBellWrap').style.display = 'none';
+            }
+        }
+
+        // --- NOTIFICATION SYSTEM ---
+        let currentUserUuid = null;
+
+        async function resolveUserUuid() {
+            const user = localStorage.getItem('shopUser');
+            if (!user) return null;
+            try {
+                const resp = await fetch('https://api.ashcon.app/mojang/v2/user/' + user);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    currentUserUuid = data.uuid;
+                    return data.uuid;
+                }
+            } catch (e) { }
+            // Fallback: find UUID from loaded shops data
+            if (allShops && allShops.length > 0) {
+                const match = allShops.find(s => s.owner_name && s.owner_name.toLowerCase() === user.toLowerCase());
+                if (match) {
+                    currentUserUuid = match.owner_uuid;
+                    return match.owner_uuid;
+                }
+            }
+            return null;
+        }
+
+        async function loadNotifications() {
+            if (!currentUserUuid) {
+                await resolveUserUuid();
+            }
+            if (!currentUserUuid) return;
+
+            try {
+                const resp = await fetch('/api/notifications/' + currentUserUuid);
+                const data = await resp.json();
+                if (data.status === 'success') {
+                    const badge = document.getElementById('notifBadge');
+                    if (data.unread > 0) {
+                        badge.innerText = data.unread;
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+
+                    const list = document.getElementById('notifList');
+                    if (data.notifications.length === 0) {
+                        list.innerHTML = '<div class="notif-item" style="color: #6b7280;">Немає сповіщень</div>';
+                    } else {
+                        list.innerHTML = data.notifications.map(n => {
+                            const cls = n.is_read ? '' : ' unread';
+                            const time = new Date(n.created_at).toLocaleString('uk-UA');
+
+                            // Translate item name
+                            const cleanName = n.item_name.toLowerCase().replace(/ /g, '_');
+                            const blockKey = 'block.minecraft.' + cleanName;
+                            const itemKey = 'item.minecraft.' + cleanName;
+                            const entityKey = 'entity.minecraft.' + cleanName;
+                            const translatedName = translationMap[blockKey] || translationMap[itemKey] || translationMap[entityKey] || n.item_name;
+
+                            return '<div class="notif-item' + cls + '">' +
+                                '<span class="notif-buyer">' + n.buyer_name + '</span> хоче купити <b>' + translatedName + '</b>' +
+                                '<div class="notif-time">' + time + '</div></div>';
+                        }).join('');
+                    }
+                }
+            } catch (e) {
+                console.error('Notif error:', e);
+            }
+        }
+
+        function toggleNotifPanel() {
+            const panel = document.getElementById('notifPanel');
+            panel.classList.toggle('show');
+            // Mark as read when opening
+            if (panel.classList.contains('show') && currentUserUuid) {
+                fetch('/api/notifications/read/' + currentUserUuid, { method: 'POST' });
+                document.getElementById('notifBadge').style.display = 'none';
+            }
+        }
+
+        function onBuyClick(index) {
+            const user = localStorage.getItem('shopUser');
+            if (!user) {
+                openAuthModal();
+                return;
+            }
+            const btn = document.getElementById('notify-btn-' + index);
+            if (btn) {
+                btn.classList.toggle('show');
+            }
+        }
+
+        async function notifySeller(event, sellerUuid, itemName, displayItemName, index) {
+            event.stopPropagation();
+            const user = localStorage.getItem('shopUser');
+            if (!user) {
+                openAuthModal();
+                return;
+            }
+
+            const btn = document.getElementById('notify-btn-' + index);
+            btn.disabled = true;
+            btn.innerText = '⏳ Відправляємо...';
+
+            try {
+                const resp = await fetch('/api/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        seller_uuid: sellerUuid,
+                        buyer_name: user,
+                        item_name: itemName,
+                        item_display_name: displayItemName
+                    })
+                });
+                const data = await resp.json();
+                if (data.status === 'success') {
+                    btn.innerText = '✅ Продавця сповіщено!';
+                    btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                    setTimeout(() => {
+                        btn.classList.remove('show');
+                        btn.disabled = false;
+                        btn.innerText = '📨 Сповістити продавця';
+                        btn.style.background = '';
+                    }, 3000);
+                } else {
+                    btn.innerText = '❌ ' + (data.message || 'Помилка');
+                    console.error('Notify Error:', data);
+                    btn.disabled = false;
+                }
+            } catch (e) {
+                btn.innerText = '❌ Помилка мережі';
+                console.error('Network Error:', e);
+                btn.disabled = false;
+            }
+        }
+
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function logout() {
+            localStorage.removeItem('shopToken');
+            localStorage.removeItem('shopUser');
+            location.reload();
+        }
+
+        function showMyShops() {
+            window.location.href = '/profile';
+        }
+
+        // Initialize
+        checkLoginState();
+
+        (async function init() {
+            await loadTranslations();
+            // Refresh notifications with translations
+            if (localStorage.getItem('shopUser')) {
+                loadNotifications();
+            }
+            loadShops();
+        })();
+
+        // === PARALLAX (Mouse-based) ===
+        (function initParallax() {
+            const container = document.getElementById('parallaxContainer');
+            const items = [];
+            const colors = ['#C8ACD6', '#7c6aef', '#4fc3f7', '#ab47bc', '#5c6bc0', '#e040fb'];
+
+            // Large gradient orbs (ambient light)
+            const orbConfigs = [
+                { x: 15, y: 20, size: 400, color: '#7c6aef', depth: 8 },
+                { x: 75, y: 60, size: 350, color: '#C8ACD6', depth: 12 },
+                { x: 50, y: 80, size: 300, color: '#4fc3f7', depth: 6 },
+            ];
+            orbConfigs.forEach(cfg => {
+                const orb = document.createElement('div');
+                orb.className = 'parallax-orb';
+                orb.style.width = cfg.size + 'px';
+                orb.style.height = cfg.size + 'px';
+                orb.style.left = cfg.x + '%';
+                orb.style.top = cfg.y + '%';
+                orb.style.background = 'radial-gradient(circle, ' + cfg.color + ' 0%, transparent 70%)';
+                orb.style.animation = 'drift ' + (8 + Math.random() * 4) + 's ease-in-out infinite';
+                container.appendChild(orb);
+                items.push({ el: orb, depth: cfg.depth });
+            });
+
+            // Small particles (spread evenly)
+            for (let i = 0; i < 35; i++) {
+                const el = document.createElement('div');
+                const size = Math.random() * 8 + 2;
+                const depth = Math.random() * 50 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const isDiamond = Math.random() > 0.6;
+                const isGlow = Math.random() > 0.5;
+                const minOp = (Math.random() * 0.1 + 0.05).toFixed(2);
+                const maxOp = (Math.random() * 0.2 + 0.15).toFixed(2);
+                const pulseDur = (Math.random() * 5 + 3).toFixed(1);
+
+                el.className = 'parallax-particle' + (isDiamond ? ' diamond' : '') + (isGlow ? ' glow' : '');
+                el.style.width = size + 'px';
+                el.style.height = size + 'px';
+                el.style.left = x + '%';
+                el.style.top = y + '%';
+                el.style.backgroundColor = color;
+                el.style.color = color;
+                el.style.setProperty('--min-opacity', minOp);
+                el.style.setProperty('--max-opacity', maxOp);
+                el.style.animation = 'pulse ' + pulseDur + 's ease-in-out infinite';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+
+                container.appendChild(el);
+                items.push({ el, depth });
+            }
+
+            // Extra bubbles on the SIDES (left 0-15%, right 85-100%)
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                const size = Math.random() * 10 + 6;
+                const depth = Math.random() * 45 + 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const isLeft = i < 10;
+                const x = isLeft ? Math.random() * 15 : 85 + Math.random() * 15;
+                const y = Math.random() * 100;
+                const minOp = (Math.random() * 0.1 + 0.08).toFixed(2);
+                const maxOp = (Math.random() * 0.2 + 0.2).toFixed(2);
+                const pulseDur = (Math.random() * 5 + 3).toFixed(1);
+
+                el.className = 'parallax-particle' + (Math.random() > 0.4 ? ' glow' : '');
+                el.style.width = size + 'px';
+                el.style.height = size + 'px';
+                el.style.left = x + '%';
+                el.style.top = y + '%';
+                el.style.backgroundColor = color;
+                el.style.color = color;
+                el.style.setProperty('--min-opacity', minOp);
+                el.style.setProperty('--max-opacity', maxOp);
+                el.style.animation = 'pulse ' + pulseDur + 's ease-in-out infinite';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+
+                container.appendChild(el);
+                items.push({ el, depth });
+            }
+
+            // Smooth mouse tracking with RAF
+            let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                targetX = (e.clientX / window.innerWidth) - 0.5;
+                targetY = (e.clientY / window.innerHeight) - 0.5;
+            });
+
+            function animate() {
+                // Lerp for smooth follow
+                currentX += (targetX - currentX) * 0.06;
+                currentY += (targetY - currentY) * 0.06;
+
+                items.forEach(p => {
+                    const offsetX = currentX * p.depth;
+                    const offsetY = currentY * p.depth;
+                    p.el.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px)';
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+
+</body>
+
+</html>

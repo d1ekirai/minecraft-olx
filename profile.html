@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій Профіль - Minecraft OLX</title>
+
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0b0a1f;
+            --bg-light: #1a1640;
+            --primary: #2c2668;
+            --accent: #C8ACD6;
+            --text-main: #E0E0E0;
+            --text-secondary: #9ca3af;
+
+            /* Semantic Variables */
+            --bg-gradient-start: var(--bg-dark);
+            --bg-gradient-end: var(--bg-light);
+            --header-bg: rgba(23, 21, 59, 0.85);
+            --card-bg: rgba(67, 61, 139, 0.25);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(46, 35, 108, 0.4);
+            --input-border: rgba(200, 172, 214, 0.3);
+            --button-bg: rgba(46, 35, 108, 0.4);
+            --button-text: var(--text-secondary);
+            --item-text: #FFFFFF;
+            --price-buy-bg: linear-gradient(135deg, rgba(200, 172, 214, 0.1) 0%, rgba(200, 172, 214, 0.2) 100%);
+            --price-sell-bg: linear-gradient(135deg, rgba(67, 61, 139, 0.3) 0%, rgba(67, 61, 139, 0.5) 100%);
+            --modal-bg: #1a1640;
+            --dropdown-bg: #1a1640;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-rgb: 200, 172, 214;
+            --logo-gradient: linear-gradient(90deg, #FFFFFF, #C8ACD6);
+            --owner-bg: linear-gradient(90deg, #433D8B, #2E236C);
+            --owner-text: white;
+            --coords-bg: rgba(0, 0, 0, 0.2);
+            --coords-border: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="light"] {
+            --bg-gradient-start: #f3f4f6;
+            --bg-gradient-end: #ffffff;
+            --text-main: #1f2937;
+            --text-secondary: #4b5563;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.65);
+            --card-border: rgba(0, 0, 0, 0.05);
+            --input-bg: rgba(255, 255, 255, 0.8);
+            --input-border: rgba(0, 0, 0, 0.1);
+            --button-bg: rgba(255, 255, 255, 0.8);
+            --button-text: #4b5563;
+            --item-text: #111827;
+            --accent: #7c3aed;
+            --bg-dark: #e5e7eb;
+            /* Used for active button text color */
+            --price-buy-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0.2) 100%);
+            --price-sell-bg: linear-gradient(135deg, rgba(75, 85, 99, 0.1) 0%, rgba(75, 85, 99, 0.2) 100%);
+            --modal-bg: #ffffff;
+            --dropdown-bg: #ffffff;
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --primary: #ddd6fe;
+            --accent-rgb: 124, 58, 237;
+            --logo-gradient: linear-gradient(90deg, #4b5563, #7c3aed);
+            --owner-bg: linear-gradient(90deg, #a78bfa, #7c3aed);
+            --owner-text: white;
+            --coords-bg: rgba(0, 0, 0, 0.05);
+            --coords-border: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            padding: 20px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(200, 172, 214, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin: 0 0 5px 0;
+            font-weight: 800;
+            background: var(--logo-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.3);
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: var(--button-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(var(--accent-rgb), 0.2);
+            transform: translateY(-2px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 80px 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            align-items: center;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(200, 172, 214, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .item-icon-wrapper {
+            width: 110px;
+            height: 110px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+
+        .card:hover .item-icon-wrapper {
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+            transform: scale(1.1);
+        }
+
+        .item-icon-img {
+            width: 72px;
+            height: 72px;
+            display: block;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.3));
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .item-icon-img {
+            transform: scale(1.25) rotate(10deg);
+            filter: drop-shadow(0 0 20px rgba(var(--accent-rgb), 0.6));
+        }
+
+        .fallback-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .item-name {
+            font-size: 1.4em;
+            font-weight: 800;
+            text-align: center;
+            color: var(--item-text);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            min-height: 1.2em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-box {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            flex: 1;
+            padding: 10px 5px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s;
+        }
+
+        .price-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .price-tag.buy {
+            background: var(--price-buy-bg);
+            border: 1px solid var(--input-border);
+            box-shadow: 0 4px 15px rgba(200, 172, 214, 0.1);
+        }
+
+        .price-tag.sell {
+            background: var(--price-sell-bg);
+            border: 1px solid rgba(67, 61, 139, 0.5);
+        }
+
+        .price-value {
+            font-weight: 800;
+            font-size: 1.2em;
+            color: var(--text-main);
+        }
+
+        .price-label {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .price-stack {
+            font-size: 0.75em;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .enchant-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 15px;
+            max-width: 100%;
+        }
+
+        .enchant-badge {
+            background: rgba(172, 214, 255, 0.15);
+            border: 1px solid rgba(172, 214, 255, 0.3);
+            color: #b0d0ff;
+            font-size: 0.75em;
+            padding: 3px 10px;
+            border-radius: 12px;
+            text-shadow: 0 0 5px rgba(172, 214, 255, 0.3);
+            box-shadow: 0 0 5px rgba(172, 214, 255, 0.1);
+        }
+
+        .coords {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            background: var(--coords-bg);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            font-family: 'Consolas', monospace;
+            display: inline-block;
+            border: 1px solid var(--coords-border);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 22px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+            color: #f59e0b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header" style="position: relative;">
+        <h1><a href="/" style="text-decoration: none; color: inherit;">🛍️ Nuxland Shop</a></h1>
+        <p id="page-title" style="margin: 5px 0 0 0; color: var(--text-secondary); font-size: 1.2em;">👤 Оcобистий
+            кабінет</p>
+        <!-- Theme Toggle -->
+        <div class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">
+            <span id="themeIcon">☀️</span>
+        </div>
+    </div>
+
+    <div class="profile-header">
+        <img id="profileSkin" src="" class="profile-avatar">
+        <h2 id="profileName" class="profile-name">Loading...</h2>
+
+        <div class="profile-stats" style="display: flex; gap: 20px; margin-top: 20px;">
+            <div class="stat-card"
+                style="background: var(--card-bg); padding: 15px 30px; border-radius: 16px; border: 1px solid var(--glass-border); text-align: center;">
+                <div
+                    style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 6px;">
+                    💰 Баланс</div>
+                <div id="playerBalance"
+                    style="font-size: 1.5em; font-weight: 800; color: #FFD700; text-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                    ...</div>
+            </div>
+            <div class="stat-card"
+                style="background: var(--card-bg); padding: 15px 30px; border-radius: 16px; border: 1px solid var(--glass-border); text-align: center;">
+                <div
+                    style="font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 6px;">
+                    🏪 Магазинів</div>
+                <div id="shopCount" style="font-size: 1.5em; font-weight: 800; color: var(--accent);">...</div>
+            </div>
+        </div>
+
+        <a href="/" class="back-btn">⬅ На Головну</a>
+    </div>
+
+    <h2
+        style="text-align: center; color: var(--text-secondary); font-size: 1.3em; margin: 10px 0 25px 0; font-weight: 600;">
+        📦 Товари гравця</h2>
+
+    <div class="grid" id="shops-container">
+        <h2 style="text-align: center; grid-column: 1 / -1; color: #6b7280;">Завантаження...</h2>
+    </div>
+
+    <script>
+        let allShops = [];
+        let translationMap = {};
+
+        async function loadTranslations() {
+            try {
+                const response = await fetch('https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/lang/uk_ua.json');
+                if (response.ok) translationMap = await response.json();
+            } catch (e) {
+                console.error('Failed to load translations', e);
+            }
+        }
+
+        function renderShops(shopsToRender) {
+            const container = document.getElementById('shops-container');
+            container.innerHTML = '';
+
+            if (shopsToRender.length === 0) {
+                container.innerHTML = '<h2 style="text-align: center; grid-column: 1 / -1; color: #6b7280;">У вас поки немає товарів 😔</h2>';
+                return;
+            }
+
+            shopsToRender.forEach((shop) => {
+                const itemNameLower = shop.item_name.toLowerCase();
+                const cleanName = shop.item_name.replace(/_/g, ' ');
+
+                // Translation
+                const blockKey = 'block.minecraft.' + itemNameLower;
+                const itemKey = 'item.minecraft.' + itemNameLower;
+                const entityKey = 'entity.minecraft.' + itemNameLower;
+                let displayName = translationMap[blockKey] || translationMap[itemKey] || translationMap[entityKey];
+                if (!displayName) displayName = cleanName;
+
+                // Textures
+                const textureOverrides = {
+                    'grass_block': 'grass_block_side',
+                    'dirt_path': 'dirt_path_top',
+                    'mycelium': 'mycelium_side',
+                    'podzol': 'podzol_side',
+                    'snow': 'snow',
+                    'snow_block': 'snow',
+                    'oak_log': 'oak_log',
+                    'spruce_log': 'spruce_log',
+                    'birch_log': 'birch_log',
+                    'jungle_log': 'jungle_log',
+                    'acacia_log': 'acacia_log',
+                    'dark_oak_log': 'dark_oak_log',
+                    'mangrove_log': 'mangrove_log',
+                    'cherry_log': 'cherry_log',
+                    'crimson_stem': 'crimson_stem',
+                    'warped_stem': 'warped_stem',
+                    'stripped_oak_log': 'stripped_oak_log',
+                    'stripped_spruce_log': 'stripped_spruce_log',
+                    'stripped_birch_log': 'stripped_birch_log',
+                    'stripped_jungle_log': 'stripped_jungle_log',
+                    'stripped_acacia_log': 'stripped_acacia_log',
+                    'stripped_dark_oak_log': 'stripped_dark_oak_log',
+                    'stripped_mangrove_log': 'stripped_mangrove_log',
+                    'stripped_cherry_log': 'stripped_cherry_log',
+                    'stripped_crimson_stem': 'stripped_crimson_stem',
+                    'stripped_warped_stem': 'stripped_warped_stem',
+                    'furnace': 'furnace_front',
+                    'blast_furnace': 'blast_furnace_front',
+                    'smoker': 'smoker_front',
+                    'dispenser': 'dispenser_front',
+                    'dropper': 'dropper_front',
+                    'observer': 'observer_front',
+                    'loom': 'loom_front',
+                    'barrel': 'barrel_side',
+                    'crafting_table': 'crafting_table_front',
+                    'smithing_table': 'smithing_table_front',
+                    'cartography_table': 'cartography_table_side3',
+                    'fletching_table': 'fletching_table_front',
+                    'grindstone': 'grindstone_side',
+                    'lectern': 'lectern_top',
+                    'stonecutter': 'stonecutter_side',
+                    'sculk_sensor': 'sculk_sensor_top',
+                    'calibrated_sculk_sensor': 'calibrated_sculk_sensor_top',
+                    'sculk_shrieker': 'sculk_shrieker_top',
+                    'sculk_catalyst': 'sculk_catalyst_top',
+                    'daylight_detector': 'daylight_detector_top',
+                    'comparator': 'comparator_on',
+                    'repeater': 'repeater_on',
+                    'redstone_lamp': 'redstone_lamp_on',
+                    'target': 'target_top',
+                    'melon': 'melon_side',
+                    'pumpkin': 'pumpkin_side',
+                    'carved_pumpkin': 'carved_pumpkin',
+                    'jack_o_lantern': 'jack_o_lantern',
+                    'hay_block': 'hay_block_side',
+                    'bee_nest': 'bee_nest_front',
+                    'beehive': 'beehive_front',
+                    'dried_kelp_block': 'dried_kelp_side',
+                    'cactus': 'cactus_side',
+                    'sugar_cane': 'sugar_cane',
+                    'cake': 'cake_top',
+                    'tnt': 'tnt_side',
+                    'bookshelf': 'bookshelf',
+                    'chiseled_bookshelf': 'chiseled_bookshelf_empty',
+                    'note_block': 'note_block',
+                    'jukebox': 'jukebox_top',
+                    'enchanting_table': 'enchanting_table_top',
+                    'end_portal_frame': 'end_portal_frame_top',
+                    'respawn_anchor': 'respawn_anchor_top',
+                    'lodestone': 'lodestone_top'
+                };
+                const textureName = textureOverrides[itemNameLower] || itemNameLower;
+                const itemUrl = 'https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/textures/item/' + textureName + '.png';
+                const blockUrl = 'https://raw.githubusercontent.com/misode/mcmeta/assets/assets/minecraft/textures/block/' + textureName + '.png';
+
+                let priceHtml = '';
+                if (parseFloat(shop.buy_price) > 0) {
+                    const buyStack = (parseFloat(shop.buy_price) * 64).toFixed(2).replace(/\.00$/, '');
+                    priceHtml += '<div class="price-tag buy">' +
+                        '<span class="price-label">Купити</span>' +
+                        '<span class="price-value">' + shop.buy_price + '$</span>' +
+                        '<span class="price-stack">стак: ' + buyStack + '$</span>' +
+                        '</div>';
+                }
+                if (parseFloat(shop.sell_price) > 0) {
+                    const sellStack = (parseFloat(shop.sell_price) * 64).toFixed(2).replace(/\.00$/, '');
+                    priceHtml += '<div class="price-tag sell">' +
+                        '<span class="price-label">Продати</span>' +
+                        '<span class="price-value">' + shop.sell_price + '$</span>' +
+                        '<span class="price-stack">стак: ' + sellStack + '$</span>' +
+                        '</div>';
+                }
+
+                // Render Enchants
+                let enchantsHtml = '';
+                if (shop.enchants && shop.enchants.length > 0) {
+                    const enchantsMap = {
+                        'Efficiency': 'Ефективність', 'Unbreaking': 'Міцність', 'Sharpness': 'Гострота',
+                        'Bane of Arthropods': 'Згуба членистоногих', 'Smite': 'Небесна кара',
+                        'Knockback': 'Відкидання', 'Fire Aspect': 'Вогонь', 'Looting': 'Здобич',
+                        'Silk Touch': 'Шовковий дотик', 'Fortune': 'Удача', 'Power': 'Сила',
+                        'Punch': 'Удар', 'Flame': 'Полум\'я', 'Infinity': 'Нескінченність',
+                        'Luck of the Sea': 'Удача моря', 'Lure': 'Приманка', 'Protection': 'Захист',
+                        'Blast Protection': 'Вибухостійкість', 'Feather Falling': 'Невагомість',
+                        'Fire Protection': 'Вогнестійкість', 'Projectile Protection': 'Захист від снарядів',
+                        'Respiration': 'Дихання', 'Aqua Affinity': 'Підводник', 'Thorns': 'Шипи',
+                        'Depth Strider': 'Глибинна хода', 'Frost Walker': 'Льодохід',
+                        'Curse of Binding': 'Прокляття прив\'язки', 'Mending': 'Лагодження',
+                        'Curse of Vanishing': 'Прокляття зникнення', 'Sweeping Edge': 'Розмашисте лезо',
+                        'Loyalty': 'Вірність', 'Impaling': 'Пронизування', 'Riptide': 'Тягун',
+                        'Channeling': 'Провідник', 'Multishot': 'Потрійний постріл',
+                        'Quick Charge': 'Швидка перезарядка', 'Piercing': 'Пробивання',
+                        'Soul Speed': 'Швидкість душ', 'Swift Sneak': 'Швидке підкрадання'
+                    };
+
+                    // Roman Numeral Helper
+                    function toRoman(num) {
+                        const roman = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+                        let str = '';
+                        for (var i of Object.keys(roman)) {
+                            var q = Math.floor(num / roman[i]);
+                            num -= q * roman[i];
+                            str += i.repeat(q);
+                        }
+                        return str;
+                    }
+
+                    enchantsHtml += '<div class="enchant-list">';
+                    shop.enchants.forEach(ench => {
+                        const ukrName = enchantsMap[ench.name] || ench.name;
+                        const levelRoman = toRoman(ench.level);
+                        enchantsHtml += '<span class="enchant-badge">' + ukrName + ' ' + levelRoman + '</span>';
+                    });
+                    enchantsHtml += '</div>';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '<div class="item-icon-wrapper">' +
+                    '<img src="' + itemUrl + '" alt="' + cleanName + '" class="item-icon-img" onerror="if(this.getAttribute(\'data-tried\') !== \'true\') { this.setAttribute(\'data-tried\', \'true\'); this.src=\'' + blockUrl + '\'; } else { this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\'; }">' +
+                    '</div>' +
+                    '<div class="item-name">' + displayName + '</div>' +
+                    enchantsHtml +
+                    '<div class="price-box">' + priceHtml + '</div>' +
+                    '<div class="coords">X:' + shop.location.x + ' Y:' + shop.location.y + ' Z:' + shop.location.z + '</div>';
+                container.appendChild(card);
+            });
+        }
+
+        async function initProfile() {
+            // Перевіряємо query параметри — може хтось переглядає чужий профіль
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryUuid = urlParams.get('uuid');
+            const queryPlayer = urlParams.get('player');
+
+            // Визначаємо кого показуємо
+            // Якщо є query параметри — показуємо чужий профіль, НЕ свій
+            const isPublicProfile = queryUuid || queryPlayer;
+            let displayName = isPublicProfile ? (queryPlayer || null) : localStorage.getItem('shopUser');
+            let targetUuid = queryUuid || null;
+
+            if (!displayName && !targetUuid) {
+                window.location.href = '/';
+                return;
+            }
+
+            // Якщо є UUID, але немає імені — спробуємо отримати ім'я
+            if (targetUuid && !displayName) {
+                try {
+                    const resp = await fetch('https://api.ashcon.app/mojang/v2/user/' + targetUuid);
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        displayName = data.username || targetUuid;
+                    } else {
+                        displayName = targetUuid.substring(0, 8) + '...';
+                    }
+                } catch (e) {
+                    displayName = targetUuid.substring(0, 8) + '...';
+                }
+            }
+
+            // Якщо є ім'я, але немає UUID — спробуємо отримати UUID
+            if (displayName && !targetUuid) {
+                try {
+                    const resp = await fetch('https://api.ashcon.app/mojang/v2/user/' + displayName);
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        targetUuid = data.uuid;
+                    }
+                } catch (e) { }
+            }
+
+            // Заголовок профілю
+            const isOwnProfile = !queryUuid && !queryPlayer;
+            document.getElementById('page-title').innerText = isOwnProfile ? '👤 Особистий кабінет' : '👤 Профіль гравця';
+            document.getElementById('profileName').innerText = displayName;
+            document.getElementById('profileSkin').src = 'https://mc-heads.net/avatar/' + (displayName || targetUuid) + '/120';
+
+            await loadTranslations();
+
+            // Load all shops and filter
+            try {
+                const response = await fetch('/api/shops');
+                const data = await response.json();
+                allShops = data.shops;
+
+                const myShops = allShops.filter(shop => {
+                    // Порівнюємо по імені
+                    const nameMatch = shop.owner_name && displayName &&
+                        shop.owner_name.toLowerCase() === displayName.toLowerCase();
+
+                    // Порівнюємо по UUID
+                    let uuidMatch = false;
+                    if (targetUuid && shop.owner_uuid) {
+                        const cleanShopUuid = shop.owner_uuid.replace(/-/g, '').toLowerCase();
+                        const cleanPlayerUuid = targetUuid.replace(/-/g, '').toLowerCase();
+                        uuidMatch = cleanShopUuid === cleanPlayerUuid;
+                    }
+
+                    return nameMatch || uuidMatch;
+                });
+
+                if (myShops.length === 0) {
+                    document.getElementById('shops-container').innerHTML =
+                        '<div style="text-align: center; grid-column: 1 / -1; padding: 40px;">' +
+                        '<h2 style="color: #6b7280;">Товарів не знайдено 😔</h2>' +
+                        '</div>';
+                } else {
+                    renderShops(myShops);
+                }
+
+                // Оновлюємо статистику
+                document.getElementById('shopCount').innerText = myShops.length;
+
+                // Отримуємо баланс з Essentials
+                if (targetUuid) {
+                    try {
+                        const balResp = await fetch('/api/balance/' + targetUuid);
+                        const balData = await balResp.json();
+                        if (balData.status === 'success') {
+                            document.getElementById('playerBalance').innerText = balData.balance.toFixed(2) + '$';
+                            // Якщо displayName було null, оновлюємо з Essentials
+                            if (!displayName && balData.last_name) {
+                                displayName = balData.last_name;
+                                document.getElementById('profileName').innerText = displayName;
+                                document.getElementById('profileSkin').src = 'https://mc-heads.net/avatar/' + displayName + '/120';
+                            }
+                        } else {
+                            document.getElementById('playerBalance').innerText = 'Невідомо';
+                        }
+                    } catch (e) {
+                        document.getElementById('playerBalance').innerText = 'Помилка';
+                    }
+                } else {
+                    document.getElementById('playerBalance').innerText = 'Невідомо';
+                }
+            } catch (error) {
+                console.error(error);
+                document.getElementById('shops-container').innerHTML = '<h2 style="color: red;">Помилка!</h2>';
+            }
+        }
+
+        // --- THEME SWITCHER ---
+        const themeIcon = document.getElementById('themeIcon');
+        const themeToggle = document.querySelector('.theme-toggle');
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+
+            if (currentTheme === 'light') {
+                html.removeAttribute('data-theme');
+                themeIcon.innerText = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.innerText = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Init Theme
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.getElementById('themeIcon').innerText = '🌙';
+            }
+        })();
+
+        initProfile();
+    </script>
+</body>
+
+</html>

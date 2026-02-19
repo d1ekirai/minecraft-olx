@@ -1,0 +1,30 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+muted: false
+jailed: false
+ip-address: 141.138.97.248
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1771452343532
+  login: 1771452117180
+money: '0'
+last-account-name: opti
+logoutlocation:
+  world: b2aa93ad-192a-494d-9456-02cf53ffa33a
+  world-name: world
+  x: 92.89932336806021
+  y: 64.0
+  z: 47.93761556617948
+  yaw: -146.15878295898438
+  pitch: 6.186025619506836
